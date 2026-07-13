@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Gestão Financeira</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Minha Gestão Financeira</h1>
+    <form id="logoutForm">
+      <button type="submit" class="secondary">Sair</button>
+    </form>
+  </header>
+
+  <section class="card">
+    <h2>Resumo do mês</h2>
+    <div class="grid">
+      <div class="box">
+        <strong>Receitas</strong>
+        <span>R$ 0,00</span>
+      </div>
+      <div class="box">
+        <strong>Despesas</strong>
+        <span>R$ 0,00</span>
+      </div>
+      <div class="box">
+        <strong>Sobra</strong>
+        <span>R$ 0,00</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Registre sua movimentação</h2>
+    <form id="transactionForm" class="form-grid">
+      <label>
+        Tipo
+        <select name="type" required>
+          <option value="income">Receita</option>
+          <option value="expense">Despesa</option>
+        </select>
+      </label>
+      <label>
+        Categoria
+        <input type="text" name="category" required />
+      </label>
+      <label>
+        Valor
+        <input type="number" name="amount" step="0.01" min="0.01" required />
+      </label>
+      <label>
+        Descrição
+        <input type="text" name="description" />
+      </label>
+      <label>
+        Data
+        <input type="date" name="date" required />
+      </label>
+      <button type="submit">Adicionar</button>
+      <p id="message" class="success"></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Movimentações recentes</h2>
+    <table id="transactionsTable">
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Tipo</th>
+          <th>Categoria</th>
+          <th>Valor</th>
+          <th>Descrição</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <script>
+    document.getElementById('logoutForm').addEventListener('submit', async event => {
+      event.preventDefault();
+      const response = await fetch('/logout', { method: 'POST' });
+      const result = await response.json();
+      window.location.href = result.redirect;
+    });
+
+    document.getElementById('transactionForm').addEventListener('submit', event => {
+      event.preventDefault();
+      document.getElementById('message').textContent = 'Registro adicionado localmente.';
+      setTimeout(() => document.getElementById('message').textContent = '', 3000);
+    });
+  </script>
+</body>
+</html>
